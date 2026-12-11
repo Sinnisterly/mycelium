@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <AssemblyName>Mycelium</AssemblyName>
+    <RootNamespace>Mycelium</RootNamespace>
+    <Version>0.1.0</Version>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <DebugType>portable</DebugType>
+    <Deterministic>true</Deterministic>
+    <!-- Keep local folder paths out of the DLL and PDB. -->
+    <PathMap>$(MSBuildProjectDirectory)=Mycelium</PathMap>
+    <EnableSourceLink>false</EnableSourceLink>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <NoStdLib>true</NoStdLib>
+    <AutomaticallyUseReferenceAssemblyPackages>false</AutomaticallyUseReferenceAssemblyPackages>
+    <!-- Change this, set a GamePath environment variable, or run build.ps1 -GamePath. -->
+    <GamePath Condition="'$(GamePath)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Mycopunk</GamePath>
+    <Managed>$(GamePath)\Mycopunk_Data\Managed</Managed>
+    <FrameworkPathOverride>$(Managed)</FrameworkPathOverride>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(Managed)\Assembly-CSharp.dll" Private="false" />
+    <Reference Include="$(Managed)\UnityEngine*.dll" Private="false" />
+    <Reference Include="$(Managed)\Unity.InputSystem.dll" Private="false" />
+    <Reference Include="$(Managed)\Unity.TextMeshPro.dll" Private="false" />
+    <Reference Include="$(Managed)\Unity.Netcode.Runtime.dll" Private="false" />
+    <Reference Include="$(Managed)\Newtonsoft.Json.dll" Private="false" />
+    <Reference Include="$(Managed)\Unity.Collections.dll" Private="false" />
+    <!-- Compile against the game's own runtime, which has the .NET Standard 2.1 types Unity 6 uses. -->
+    <Reference Include="$(Managed)\mscorlib.dll" Private="false" />
+    <Reference Include="$(Managed)\System.dll" Private="false" />
+    <Reference Include="$(Managed)\System.Core.dll" Private="false" />
+    <Reference Include="$(Managed)\netstandard.dll" Private="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Compiled against directly. version.dll carries a copy and loads it only if no other mod loaded one. -->
+    <PackageReference Include="Lib.Harmony" Version="2.4.1" />
+    <EmbeddedResource Include="..\..\assets\by-loathe.png" LogicalName="Mycelium.logo.png" />
+    <EmbeddedResource Include="Locales\en.json" LogicalName="Mycelium.en.json" />
+  </ItemGroup>
+  <Target Name="CheckGamePath" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(Managed)\Assembly-CSharp.dll')" Text="Mycopunk was not found in '$(GamePath)'. See the README to set GamePath." />
+  </Target>
+</Project>

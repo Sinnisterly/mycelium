@@ -1,0 +1,13 @@
+# Build output
+bin/
+obj/
+out/
+
+# Editor files
+*.user
+.vs/
+.vscode/
+
+# Loader inputs made by build.ps1
+loader/payload.bin
+loader/harmony.bin

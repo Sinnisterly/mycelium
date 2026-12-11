@@ -1,0 +1,4 @@
+// build.ps1 copies both files here before the native build.
+// 101 is the menu. 102 is Harmony, loaded only if no other mod loaded one first.
+101 RCDATA "payload.bin"
+102 RCDATA "harmony.bin"
